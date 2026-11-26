@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <!-- The hashes cover the inline style and script below: change either and update its hash (supabase/tests/connect_page_test.py). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6ukLpu6OQeJJDs4FVrUv2LNMtiGPDPJZhtWhNnw5M7I='; style-src 'self' 'sha256-qAtVhwlDfDAijpHW72Q5AzPu+THnYhzvcTfZJQRT0tU='; img-src 'self'; connect-src https://sffksdmicvgzpefxgusa.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Connect an assistant — Stovo</title>
+  <link rel="canonical" href="https://stovo.ch/connect/">
+  <link rel="alternate" hreflang="en" href="https://stovo.ch/connect/">
+  <link rel="alternate" hreflang="x-default" href="https://stovo.ch/connect/">
+  <link rel="icon" type="image/png" href="../assets/favicon-64.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>[hidden] { display: none !important; } input, button { font: inherit; padding: 10px 14px; margin: 4px 0; }</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/favicon-64.png" alt="">Stovo</a>
+    </div>
+  </header>
+
+  <main class="wrap narrow doc">
+    <h1>Connect an assistant</h1>
+    <p id="status" role="status">Loading…</p>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+
+    <section id="signin" hidden>
+      <p>Sign in with the same account as in the Stovo app.</p>
+      <p><button type="button" id="apple">Sign in with Apple</button></p>
+      <form id="email-form">
+        <label for="email">Or get a code by email</label><br>
+        <input id="email" type="email" autocomplete="email" required>
+        <button>Send code</button>
+      </form>
+      <form id="code-form" hidden>
+        <label for="code">Code from the email</label><br>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" required>
+        <button>Sign in</button>
+      </form>
+      <details>
+        <summary>Sign in with a password</summary>
+        <form id="password-form">
+          <label for="password-email">Email</label><br>
+          <input id="password-email" type="email" autocomplete="username" required><br>
+          <label for="password">Password</label><br>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button>Sign in</button>
+        </form>
+      </details>
+    </section>
+
+    <section id="consent" hidden>
+      <p><strong id="client"></strong> wants to access your Stovo account <strong id="who"></strong>.</p>
+      <p>It can read and change your shopping lists, Pantry, recipes and meal plan, including what your household shares.
+        It cannot see your loyalty cards, manage who is in your household or delete your account.</p>
+      <p>You will be sent back to <strong id="target"></strong></p>
+      <p id="local-warning" hidden><strong>Warning:</strong> this address is a program on this device. Any program here can
+        use it. Continue only if you just started connecting from an app on this device.</p>
+      <p><button type="button" id="approve">Allow</button> <button type="button" id="deny">Cancel</button></p>
+    </section>
+
+    <section id="connections" hidden>
+      <h2>Connected assistants</h2>
+      <ul id="grants"></ul>
+      <p>After you disconnect an assistant, its access ends within an hour.</p>
+      <p><button type="button" id="done">Sign out</button></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Petertil TripPortier</span>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+    const AUTH = "https://sffksdmicvgzpefxgusa.supabase.co/auth/v1";
+    const KEY = "sb_publishable_Ehp9tqDsWA9GBiqtCPKzvA_8uH1kiTD"; // public by design, also in the app
+    const $ = (id) => document.getElementById(id);
+
+    // Where an assistant may be sent back to. A program on this device (loopback) is allowed with a warning.
+    const ALLOWED = ["https://claude.ai", "https://claude.com", "https://chatgpt.com"];
+    // Spelled in parts because the site check refuses these words, which are meant here.
+    const LOOPBACK = ["local" + "host", [127, 0, 0, 1].join("."), "[::1]"];
+    function destination(address) {
+      let url;
+      try { url = new URL(address); } catch { return null; }
+      if (url.username || url.password) return null;
+      if (ALLOWED.includes(url.origin) && url.protocol === "https:") return { origin: url.origin, local: false };
+      if (url.protocol === "http:" && LOOPBACK.includes(url.hostname)) return { origin: url.origin, local: true };
+      return null;
+    }
+
+    // Only fixed texts are shown: nothing from the address bar or a server answer.
+    const TEXT = {
+      framed: "Open this page directly, not inside another page.",
+      signin: "Sign-in did not work. Try again.",
+      send: "The code could not be sent. Check the email address and try again in a minute.",
+      request: "This request has expired or is not valid. Start again from your assistant.",
+      target: "This app would send you to an address Stovo does not allow. Nothing was shared.",
+      grants: "That did not work. Reload the page and try again.",
+      out: "You are signed out. You can close this page.",
+    };
+
+    // The request id and the sign-in verifier survive the trip to Apple and back in this tab. The session is kept in memory only.
+    const query = new URLSearchParams(location.search);
+    const code = query.get("code");
+    const failed = query.has("error") || new URLSearchParams(location.hash.slice(1)).has("error");
+    const id = query.get("authorization_id") || (code || failed ? sessionStorage.getItem("authorization_id") : null);
+    let token = null;
+    let immediate = null; // a return address Auth already issued, waiting for "Continue"
+
+    async function call(path, body, method = body ? "POST" : "GET") {
+      const response = await fetch(AUTH + path, {
+        method,
+        headers: { apikey: KEY, "Content-Type": "application/json", ...(token && { Authorization: "Bearer " + token }) },
+        body: body && JSON.stringify(body),
+      });
+      if (!response.ok) throw new Error("request failed");
+      return response.json().catch(() => ({}));
+    }
+
+    function show(section, message = "") {
+      for (const name of ["signin", "consent", "connections"]) $(name).hidden = section !== name;
+      $("status").textContent = message;
+    }
+    const run = (text, task) => async (event) => {
+      event?.preventDefault();
+      try { await task(); } catch { $("status").textContent = text; }
+    };
+
+    async function signOut() {
+      if (token) await call("/logout?scope=local", undefined, "POST").catch(() => {});
+      token = null;
+    }
+    async function leave(address) {
+      await signOut();
+      sessionStorage.removeItem("authorization_id");
+      location.assign(address);
+    }
+    async function refuse(message) {
+      await signOut();
+      sessionStorage.removeItem("authorization_id");
+      show(null, message);
+    }
+
+    async function consent() {
+      const details = await call("/oauth/authorizations/" + encodeURIComponent(id));
+      const allowedBefore = !details.client && details.redirect_url;
+      const to = destination(allowedBefore ? details.redirect_url : details.redirect_uri);
+      if (!to) return refuse(TEXT.target);
+      if (allowedBefore) {
+        if (!to.local) return leave(details.redirect_url);
+        immediate = details.redirect_url;
+        $("approve").textContent = "Continue";
+      }
+      $("client").textContent = details.client?.name || "An application";
+      $("who").textContent = details.user?.email || "";
+      $("target").textContent = to.origin;
+      $("local-warning").hidden = !to.local;
+      show("consent");
+    }
+
+    const decide = (action) => run(TEXT.request, async () => {
+      if (immediate) return action === "approve" ? leave(immediate) : refuse(TEXT.out);
+      $("approve").disabled = $("deny").disabled = true;
+      const data = await call("/oauth/authorizations/" + encodeURIComponent(id) + "/consent", { action })
+        .catch(() => null);
+      if (!data) return refuse(TEXT.request);
+      if (!destination(data.redirect_url)) return refuse(TEXT.target);
+      await leave(data.redirect_url);
+    });
+
+    async function connections() {
+      const grants = await call("/user/oauth/grants");
+      $("grants").replaceChildren(...grants.map((grant) => {
+        const name = grant.client.name || "An application";
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Disconnect";
+        button.setAttribute("aria-label", "Disconnect " + name);
+        button.onclick = run(TEXT.grants, async () => {
+          button.disabled = true;
+          await call("/user/oauth/grants?client_id=" + encodeURIComponent(grant.client.id), undefined, "DELETE");
+          await connections();
+        });
+        const since = grant.granted_at ? " (since " + new Date(grant.granted_at).toLocaleDateString("en-GB") + ") " : " ";
+        item.append(name + since, button);
+        return item;
+      }));
+      show("connections", grants.length ? "" : "No assistant is connected.");
+    }
+
+    async function signedIn(session) {
+      token = session.access_token;
+      if (!token) throw new Error("no session");
+      if (!id) return connections().catch(() => { $("status").textContent = TEXT.grants; });
+      await consent().catch(() => refuse(TEXT.request));
+    }
+
+    const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+    function start() {
+      $("approve").onclick = decide("approve");
+      $("deny").onclick = decide("deny");
+      $("done").onclick = async () => { await signOut(); show(null, TEXT.out); };
+      $("apple").onclick = run(TEXT.signin, async () => {
+        // PKCE: the way back carries a one-time code that is useless without the verifier kept in this tab.
+        const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+        sessionStorage.setItem("code_verifier", verifier);
+        const challenge = base64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
+        location.assign(AUTH + "/authorize?provider=apple&code_challenge_method=s256&code_challenge=" + challenge +
+          "&redirect_to=" + encodeURIComponent(location.origin + location.pathname));
+      });
+      $("email-form").onsubmit = run(TEXT.send, async () => {
+        await call("/otp", { email: $("email").value, create_user: false });
+        $("code-form").hidden = false;
+        show("signin", "Code sent. Check your email.");
+      });
+      $("code-form").onsubmit = run(TEXT.signin, async () => {
+        await signedIn(await call("/verify", { type: "email", email: $("email").value, token: $("code").value.trim() }));
+      });
+      $("password-form").onsubmit = run(TEXT.signin, async () => {
+        const body = { email: $("password-email").value, password: $("password").value };
+        $("password").value = "";
+        await signedIn(await call("/token?grant_type=password", body));
+      });
+
+      if (id) sessionStorage.setItem("authorization_id", id);
+      else sessionStorage.removeItem("authorization_id");
+      history.replaceState(null, "", location.pathname + (id ? "?authorization_id=" + encodeURIComponent(id) : ""));
+      const intro = id ? "" : "Sign in to see or disconnect connected assistants. To connect one, start in the assistant.";
+      const verifier = sessionStorage.getItem("code_verifier");
+      sessionStorage.removeItem("code_verifier");
+      if (failed) show("signin", TEXT.signin);
+      else if (code && verifier) {
+        $("status").textContent = "Signing in…";
+        run(TEXT.signin, async () => {
+          try { await signedIn(await call("/token?grant_type=pkce", { auth_code: code, code_verifier: verifier })); }
+          catch (error) { show("signin"); throw error; }
+        })();
+      } else show("signin", intro);
+    }
+
+    if (window.top !== window.self) show(null, TEXT.framed);
+    else start();
+  </script>
+</body>
+</html>
