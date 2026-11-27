@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You’re invited to Stovo — Stovo</title>
+  <meta name="description" content="A friend invited you to Stovo, the shopping list and pantry app. Copy the code and enter it in the app.">
+  <link rel="canonical" href="https://stovo.ch/r/">
+  <link rel="alternate" hreflang="en" href="https://stovo.ch/r/">
+  <link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/">
+  <link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/">
+  <link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/">
+  <link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/">
+  <link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/">
+  <meta name="theme-color" content="#F6EDE2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1A18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/favicon-64.png" alt="">Stovo</a>
+      <nav aria-label="Site">
+        <a href="../support/">Support</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+      <nav class="lang" aria-label="Language">
+        <span aria-current="true" lang="en">English</span>
+        <a href="de/" hreflang="de" lang="de">Deutsch</a>
+        <a href="fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="es/" hreflang="es" lang="es">Español</a>
+        <a href="it/" hreflang="it" lang="it">Italiano</a>
+        <a href="ja/" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow">
+    <section class="hero">
+      <img class="icon" src="../assets/icon-512.png" width="128" height="128" alt="">
+      <h1>A friend invited you to Stovo</h1>
+      <p class="intro">Stovo is a shopping list and a pantry that keep each other up to date.</p>
+      <div id="with-code" class="callout" hidden>
+        <p>Your invite code</p>
+        <p><strong><code id="code" style="font-size:28px;letter-spacing:.12em"></code></strong></p>
+        <p><button id="copy" type="button" data-done="Copied" style="font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer">Copy code</button></p>
+        <p>Sign in to Stovo and enter this code to receive some days of Premium as a welcome. The offer can change or end at any time.</p>
+      </div>
+      <p id="no-code" class="intro">This invite link has no valid code. Ask your friend to send it again, or just get Stovo.</p>
+      <a class="store" href="https://apps.apple.com/app/id6816608087">
+        <span>Get Stovo<small>on the App Store for iPhone, iPad and Apple Watch</small></span>
+      </a>
+      <p>After installing, come back and tap your friend’s link again. Or sign in and enter the code in Settings → Invite a friend.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Petertil TripPortier · <a href="https://logo.dev">Logos provided by Logo.dev</a></span>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var m = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
+      var raw = new URLSearchParams(location.search).get("c");
+      var code = raw ? raw.trim().toUpperCase() : "";
+      var ok = m.test(code);
+      // Keep the code when someone switches the page language.
+      if (ok) document.querySelectorAll(".lang a").forEach(function (l) { l.href = l.getAttribute("href") + "?c=" + code; });
+      document.getElementById("with-code").hidden = !ok;
+      document.getElementById("no-code").hidden = ok;
+      if (!ok) return;
+      document.getElementById("code").textContent = code;
+      var b = document.getElementById("copy"), label = b.textContent;
+      b.addEventListener("click", function () {
+        var done = function () { b.textContent = b.getAttribute("data-done"); setTimeout(function () { b.textContent = label; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done, function () {}); }
+      });
+    })();
+  </script>
+</body>
+</html>

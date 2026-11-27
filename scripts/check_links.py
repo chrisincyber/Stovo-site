@@ -23,6 +23,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = "https://stovo.ch"
 ALLOWED_EXTERNAL = {
     "https://www.apple.com/legal/privacy/",
+    "https://apps.apple.com/app/id6816608087",
     "https://logo.dev",
     "https://www.logo.dev/legal/privacy",
     "https://world.openfoodfacts.org",

@@ -4,7 +4,8 @@
       {
         "appIDs": ["JZU698Q4SL.com.stovo.Stovo"],
         "components": [
-          { "/": "/join/*", "comment": "Stovo invitation links open the app" }
+          { "/": "/join/*", "comment": "Stovo invitation links open the app" },
+          { "/": "/r/*", "comment": "Stovo referral links (stovo.ch/r/?c=CODE) open the app" }
         ]
       }
     ]

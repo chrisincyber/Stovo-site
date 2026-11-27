@@ -200,4 +200,64 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/connect/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/connect/"/>
   </url>
+  <url>
+    <loc>https://stovo.ch/r/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/r/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
+  </url>
+  <url>
+    <loc>https://stovo.ch/r/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/r/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
+  </url>
+  <url>
+    <loc>https://stovo.ch/r/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/r/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
+  </url>
+  <url>
+    <loc>https://stovo.ch/r/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/r/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
+  </url>
+  <url>
+    <loc>https://stovo.ch/r/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/r/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
+  </url>
+  <url>
+    <loc>https://stovo.ch/r/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/r/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stovo.ch/r/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stovo.ch/r/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stovo.ch/r/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stovo.ch/r/it/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
+  </url>
 </urlset>
