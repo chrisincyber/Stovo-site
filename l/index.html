@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <!-- The hashes cover the inline style and script below: scripts/check_links.py says what they must be after a change. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/PsrxkvSQQWJJ+Txv4otnj8aMhe7RwYZ27NgxSZmmWk='; style-src 'self' 'sha256-YgicVLwe7d+nHo6CLa8GB9hFjuh9ujdbkizeokNaifM='; img-src 'self'; connect-src https://sffksdmicvgzpefxgusa.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Shopping list — Stovo</title>
+  <meta name="description" content="A shopping list someone shared with you from Stovo.">
+  <link rel="canonical" href="https://stovo.ch/l/">
+  <link rel="alternate" hreflang="en" href="https://stovo.ch/l/">
+  <link rel="alternate" hreflang="x-default" href="https://stovo.ch/l/">
+  <meta name="theme-color" content="#F6EDE2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1A18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    [hidden] { display: none !important; }
+    #items { list-style: none; margin: 16px 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    #items li { max-width: none; padding: 12px 18px; overflow-wrap: anywhere; }
+    #items li + li { border-top: 1px solid var(--line); }
+    #items .amount { color: var(--muted); white-space: nowrap; }
+    #items small { display: block; color: var(--muted); }
+    #name { overflow-wrap: anywhere; }
+    #reload { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+    .get { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/favicon-64.png" alt="">Stovo</a>
+    </div>
+  </header>
+
+  <main class="wrap narrow doc">
+    <h1 id="name">Shopping list</h1>
+    <p id="status" role="status">Loading…</p>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+    <ul id="items" hidden></ul>
+    <p><button type="button" id="reload" hidden></button></p>
+    <p id="until" class="meta"></p>
+    <p class="get"><a class="store" href="https://apps.apple.com/app/id6816608087"><span><span id="get">Get Stovo</span><small id="store">on the App Store for iPhone, iPad and Apple Watch</small></span></a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Petertil TripPortier</span>
+      <nav aria-label="Footer">
+        <a id="home" href="../">Home</a>
+        <a id="privacy" href="../privacy/">Privacy Policy</a>
+        <a id="terms" href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    "use strict";
+    // The list's token is the part after "#": the browser never sends it to the web server. It goes only to Stovo's server, in the request below.
+    const API = "https://sffksdmicvgzpefxgusa.supabase.co/rest/v1/rpc/read_list_link";
+    const KEY = "sb_publishable_Ehp9tqDsWA9GBiqtCPKzvA_8uH1kiTD"; // public by design, also in the app
+    const TEXT = {
+      en: { title: "Shopping list", loading: "Loading…", empty: "Nothing left to buy.", ended: "This link doesn’t work or has ended. Ask for a new one.",
+        failed: "The list could not be loaded. Check your connection and try again.", again: "Try again", refresh: "Refresh", until: "Read-only. The link works until {date}.",
+        get: "Get Stovo", store: "on the App Store for iPhone, iPad and Apple Watch", home: "Home", privacy: "Privacy Policy", terms: "Terms",
+        pack: ["pack", "packs"], bottle: ["bottle", "bottles"], can: ["can", "cans"], bunch: ["bunch", "bunches"] },
+      de: { title: "Einkaufsliste", loading: "Wird geladen …", empty: "Es gibt nichts mehr zu kaufen.", ended: "Dieser Link funktioniert nicht oder ist abgelaufen. Bitte um einen neuen.",
+        failed: "Die Liste konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.", again: "Noch einmal versuchen", refresh: "Aktualisieren", until: "Nur zum Lesen. Der Link funktioniert bis {date}.",
+        get: "Stovo laden", store: "im App Store für iPhone, iPad und Apple Watch", home: "Startseite", privacy: "Datenschutzerklärung", terms: "Bedingungen",
+        pack: ["Packung", "Packungen"], bottle: ["Flasche", "Flaschen"], can: ["Dose", "Dosen"], bunch: ["Bund", "Bund"] },
+      fr: { title: "Liste de courses", loading: "Chargement…", empty: "Il n’y a plus rien à acheter.", ended: "Ce lien ne fonctionne pas ou a expiré. Demandez-en un nouveau.",
+        failed: "Impossible de charger la liste. Vérifiez votre connexion et réessayez.", again: "Réessayer", refresh: "Actualiser", until: "Lecture seule. Le lien fonctionne jusqu’au {date}.",
+        get: "Obtenir Stovo", store: "sur l’App Store pour iPhone, iPad et Apple Watch", home: "Accueil", privacy: "Politique de confidentialité", terms: "Conditions",
+        pack: ["paquet", "paquets"], bottle: ["bouteille", "bouteilles"], can: ["boîte", "boîtes"], bunch: ["botte", "bottes"] },
+      es: { title: "Lista de la compra", loading: "Cargando…", empty: "No queda nada por comprar.", ended: "Este enlace no funciona o ha caducado. Pide uno nuevo.",
+        failed: "No se pudo cargar la lista. Comprueba tu conexión e inténtalo de nuevo.", again: "Intentar de nuevo", refresh: "Actualizar", until: "Solo lectura. El enlace funciona hasta el {date}.",
+        get: "Descargar Stovo", store: "en el App Store para iPhone, iPad y Apple Watch", home: "Inicio", privacy: "Política de privacidad", terms: "Condiciones",
+        pack: ["paquete", "paquetes"], bottle: ["botella", "botellas"], can: ["lata", "latas"], bunch: ["manojo", "manojos"] },
+      it: { title: "Lista della spesa", loading: "Caricamento…", empty: "Non c’è più nulla da comprare.", ended: "Questo link non funziona o è scaduto. Chiedine uno nuovo.",
+        failed: "Impossibile caricare la lista. Controlla la connessione e riprova.", again: "Riprova", refresh: "Aggiorna", until: "Sola lettura. Il link funziona fino al {date}.",
+        get: "Scarica Stovo", store: "su App Store per iPhone, iPad e Apple Watch", home: "Home", privacy: "Informativa sulla privacy", terms: "Condizioni",
+        pack: ["confezione", "confezioni"], bottle: ["bottiglia", "bottiglie"], can: ["lattina", "lattine"], bunch: ["mazzo", "mazzi"] },
+      ja: { title: "買い物リスト", loading: "読み込み中…", empty: "買うものはもうありません。", ended: "このリンクは無効か、期限が切れています。新しいリンクを送ってもらってください。",
+        failed: "リストを読み込めませんでした。接続を確認して、もう一度お試しください。", again: "もう一度試す", refresh: "更新", until: "閲覧専用です。リンクは{date}まで有効です。",
+        get: "Stovoを入手", store: "iPhone、iPad、Apple Watch向けApp Storeで", home: "ホーム", privacy: "プライバシーポリシー", terms: "利用条件",
+        pack: ["パック", "パック"], bottle: ["本", "本"], can: ["缶", "缶"], bunch: ["束", "束"] },
+    };
+    const $ = (id) => document.getElementById(id);
+    const locale = (navigator.languages || [navigator.language]).find((l) => TEXT[l.slice(0, 2).toLowerCase()]) || "en";
+    const lang = locale.slice(0, 2).toLowerCase();
+    const t = TEXT[lang];
+    const SHORT = { gram: "g", kilogram: "kg", milliliter: "ml", liter: "l" };
+
+    // "2 l", "3 packs", "4 ×". One piece is what a plain name means, so it says nothing.
+    function amount(item) {
+      const n = Number(item.quantity);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
+      if (SHORT[item.unit]) return number + " " + SHORT[item.unit];
+      if (Array.isArray(t[item.unit])) return number + (lang === "ja" ? "" : " ") + t[item.unit][new Intl.PluralRules(locale).select(n) === "one" ? 0 : 1];
+      return n === 1 ? "" : number + " ×";
+    }
+
+    function row(item) {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = item.name; // only ever as text: people type these names
+      li.append(name);
+      const much = amount(item);
+      if (much) { const b = document.createElement("span"); b.className = "amount"; b.textContent = much; li.append(" ", b); }
+      if (item.note) { const small = document.createElement("small"); small.textContent = item.note; li.append(small); }
+      return li;
+    }
+
+    function show(message, button) {
+      $("status").textContent = message;
+      $("reload").hidden = !button;
+      $("reload").textContent = button || "";
+    }
+
+    function clear() { $("name").textContent = t.title; $("items").replaceChildren(); $("items").hidden = true; $("until").textContent = ""; }
+
+    let latest = 0;
+    async function load() {
+      const turn = ++latest;
+      const token = location.hash.slice(1).toLowerCase();
+      if (!/^[0-9a-f]{64}$/.test(token)) { clear(); return show(t.ended); }
+      show(t.loading);
+      let list;
+      try {
+        const response = await fetch(API, {
+          method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_token: token }),
+          cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+        });
+        if (!response.ok) throw new Error("request failed");
+        list = await response.json();
+      } catch {
+        if (turn === latest) show(t.failed, t.again); // what was loaded before stays readable, for a shop without reception
+        return;
+      }
+      if (turn !== latest) return;
+      if (!list) { clear(); return show(t.ended); }
+      $("name").textContent = list.name;
+      $("items").replaceChildren(...list.items.map(row));
+      $("items").hidden = list.items.length === 0;
+      const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short" }).format(new Date(list.expires_at));
+      $("until").textContent = t.until.replace("{date}", date);
+      show(list.items.length ? "" : t.empty, t.refresh);
+    }
+
+    document.documentElement.lang = lang;
+    document.title = t.title + " — Stovo";
+    for (const id of ["get", "store", "home", "privacy", "terms"]) $(id).textContent = t[id];
+    clear();
+    $("reload").onclick = load;
+    addEventListener("hashchange", () => { clear(); load(); });
+    load();
+  </script>
+</body>
+</html>

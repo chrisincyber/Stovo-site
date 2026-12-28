@@ -19,6 +19,7 @@ JavaScript, cookies, analytics or external fonts. Light and dark mode follow the
 | --- | --- |
 | `index.html`, `privacy/`, `support/`, `terms/`, `404.html` | The pages (English) |
 | `fr/`, `es/`, `it/`, `ja/`, `<page>/de/`, `<page>/fr/` … | Translations: the home page lives at `<lang>/`, every other page at `<page>/<lang>/`. Each page lists all its versions as `hreflang` alternates (plus `x-default` = English) and has a language switcher in the header; `sitemap.xml` lists them all. English is authoritative: translated privacy and terms pages say so near the top |
+| `l/` | A shopping list shared as a read-only web link (`stovo.ch/l/#<token>`). One page for all languages: it follows the browser. The token stays after `#`, so GitHub never receives it |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 | `assets/` | Stylesheet, app icon, favicons, screenshots |
 | `.well-known/apple-app-site-association` | Lets invitation links (`stovo.ch/join/…`) open the Stovo app |

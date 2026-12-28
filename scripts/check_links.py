@@ -14,7 +14,9 @@
 
     python3 scripts/check_links.py
 """
+import base64
 import glob
+import hashlib
 import os
 import re
 import sys
@@ -142,6 +144,16 @@ for page in pages:
             errors.append(f"{name}: anchor {ref} has no matching id")
         elif target not in ids and os.path.exists(target) and f'id="{fragment}"' not in open(target, encoding="utf-8").read():
             errors.append(f"{name}: anchor {ref} has no matching id")
+
+# A page with a Content-Security-Policy runs nothing whose hash is not listed, so a change without a new hash would break it silently.
+for page in pages:
+    html = open(page, encoding="utf-8").read()
+    policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html)
+    if policy:
+        for tag, text in re.findall(r"<(script|style)>(.*?)</\1>", html, re.S):
+            digest = "sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode()
+            if digest not in policy.group(1):
+                errors.append(f"{os.path.relpath(page, ROOT)}: the policy should list '{digest}' for its inline {tag}")
 
 # sitemap.xml lists every page (not 404) and nothing else.
 try:
