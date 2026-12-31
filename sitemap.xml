@@ -260,4 +260,9 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://stovo.ch/r/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/r/"/>
   </url>
+  <url>
+    <loc>https://stovo.ch/connect/help/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stovo.ch/connect/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stovo.ch/connect/help/"/>
+  </url>
 </urlset>

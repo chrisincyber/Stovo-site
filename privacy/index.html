@@ -41,14 +41,39 @@
 
   <main class="wrap narrow doc">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 7 December 2026 · Applies to Stovo on iPhone, iPad and Apple Watch and to stovo.ch</p>
+    <p class="meta">Effective 1 January 2027 · Applies to Stovo on iPhone, iPad and Apple Watch, to stovo.ch, and to Stovo in an assistant you connect, such as Claude or ChatGPT</p>
 
     <div class="callout">
-      <p><strong>In short:</strong> Stovo works without an account. Without one, your data stays on your device. If you sign in, Stovo syncs your data between your devices and lets you share a household or a list; it is then stored on Stovo’s server, a Supabase project in Zurich, Switzerland. Your loyalty cards, recipe folders, star ratings and private notes are visible only to you, even inside a shared household. Stovo shows no ads, does not track you and sends no analytics unless you turn on optional usage statistics. A few small things leave your device, and each is explained below: store logos are loaded from Logo.dev; if you ask for a store to be added, the store name you typed is sent to us; when you scan a product, a barcode is looked up, and product facts you add from a package go to Stovo’s shared catalogue; if you turn on usage statistics (off until you do), simple daily counts go to PostHog, and a few details of each new card you scan (shop, country, code type, number length, digits only or not; never the number) go to Stovo’s server; if you use voice entry on a language your iPhone cannot recognize on the device, your voice goes to Apple, and only after you agree. Stovo AI can use ChatGPT (OpenAI) to answer questions and suggest recipes. Only if you tap Allow, it sees your message and your kitchen: items, amounts, dates, recipes and your meal plan, never your recipe notes or photos. You can turn it off in Settings. Dish ideas come with example photos found through Pexels.</p>
+      <p><strong>The short version</strong></p>
+      <ul>
+        <li><strong>No account needed.</strong> Without one, your lists, Pantry, recipes and cards stay on your device.</li>
+        <li><strong>If you sign in,</strong> your data syncs through Stovo’s server in Zurich, Switzerland, so you can use it on all your devices and share it with your household.</li>
+        <li><strong>No ads, no tracking, no selling of data.</strong> Usage statistics are off until you turn them on.</li>
+        <li><strong>Your loyalty cards are yours alone.</strong> Nobody you share with sees them, and no AI or connected assistant gets them.</li>
+        <li><strong>AI is your choice.</strong> Nothing goes to ChatGPT in the app until you tap Allow, and nothing goes to an assistant such as Claude until you connect it. You can stop either at any time.</li>
+        <li><strong>You can delete your account</strong> and its data in the app.</li>
+      </ul>
+      <p>Some features need another company, for example to show a store’s logo or look up a barcode. Each one is explained below, with what it receives.</p>
     </div>
 
+    <nav aria-label="On this page">
+      <p><strong>On this page</strong></p>
+      <ul>
+        <li><a href="#server">What is on Stovo’s server, and who sees it</a></li>
+        <li><a href="#cards">Loyalty cards</a></li>
+        <li><a href="#recipe-ideas">Stovo AI and ChatGPT in the app</a></li>
+        <li><a href="#connected-assistants">Connecting Claude or ChatGPT to Stovo</a></li>
+        <li><a href="#catalogue">Product barcodes</a></li>
+        <li><a href="#analytics">Usage statistics</a></li>
+        <li><a href="#transfers">Which companies are involved, and where</a></li>
+        <li><a href="#security">How your data is protected</a></li>
+        <li><a href="#deleting">How long data is kept, and deleting it</a></li>
+        <li><a href="#rights">Your rights</a></li>
+      </ul>
+    </nav>
+
     <h2>Who is responsible</h2>
-    <p>Stovo is developed and published by its owner. For any privacy question, write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>.</p>
+    <p>Stovo is developed and published in Switzerland by the business named at the bottom of this page, which is responsible for your data (the “controller”). In this policy, “we” means that business. For any privacy question, write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>.</p>
 
     <h2>What Stovo stores</h2>
     <p>Stovo stores what you enter into it so the app can work:</p>
@@ -60,13 +85,13 @@
       <li>your household’s name, your own categories, and your choices for products, such as the category or storage location you picked;</li>
       <li>your loyalty and membership cards, if you add any (see <a href="#cards">Loyalty cards</a>).</li>
     </ul>
-    <p>All of this is stored on your device, and Stovo works without an account. If you sign in, it is also stored on Stovo’s server (see <a href="#server">Stovo’s server</a>). Stovo does not ask for your location or contacts, and asks for your email address only if you sign in. It uses the camera only when you scan a card or a product, and photos only when you choose one yourself.</p>
+    <p>All of this is stored on your device, and Stovo works without an account. If you sign in, it is also stored on Stovo’s server (see <a href="#server">Stovo’s server</a>). Stovo never asks for your contacts. It asks for your location only if you choose Save This Store on a loyalty card, and for your email address only if you sign in. It uses the camera only when you scan a card or a product, and photos only when you choose one yourself.</p>
 
     <h2 id="account">Your account (optional)</h2>
     <p>Signing in is optional. Without an account, nothing on this page about Stovo’s server applies to you.</p>
     <ul>
       <li><strong>Sign in with Apple.</strong> Apple tells Stovo a stable account identifier and, depending on your choice, your email address or Apple’s private relay address. Stovo asks Apple for your email address only, not your name.</li>
-      <li><strong>Email code.</strong> You enter an email address, and Stovo’s server sends a six-digit code to it.</li>
+      <li><strong>Email code.</strong> You enter an email address, and Stovo’s server sends a six-digit code to it. The email is delivered by Resend, which receives your address and the message for that.</li>
       <li><strong>Display name.</strong> You choose a name of 2 to 24 characters that the other members of your household see. Email addresses are never shown to other members.</li>
       <li>Stovo’s sign-in service is Supabase Auth. It stores your account identifier, your email address (or relay address) and the sessions needed to keep you signed in.</li>
     </ul>
@@ -75,21 +100,29 @@
     <p>When you sign in, Stovo syncs your data with its server, a <a href="https://supabase.com">Supabase</a> project in Zurich, Switzerland, which processes it on Stovo’s behalf. What is stored there, and who can see it:</p>
     <ul>
       <li><strong>Members of your household:</strong> shopping lists and items (with amounts, units and notes), products, the Pantry (amounts, batches, storage place, best-before dates), purchase history, which account added each shopping item, categories and preferences; recipes shared with the household (text, ingredients, steps, tags and one photo), the meal plan, who is eating, routines, away days and leftovers; the household’s name, its members, invitation tokens (stored hashed, valid for one week) and the household’s Premium expiry date.</li>
+      <li><strong>Members of your household, only if you switch it on:</strong> your diets and allergies, with your name.</li>
+      <li><strong>Anyone who has a web link you created:</strong> that list’s name and its open items, with amounts and notes, until the link ends.</li>
       <li><strong>The people you gave a link to:</strong> a single list you shared, and that list only.</li>
       <li><strong>Only you:</strong> your loyalty cards (name, code, note and optional pictures); your recipe folders and favourites, star ratings, private notes, cooking dates and “Only me” recipes; your choice of Pantry for shared lists, your unit and currency settings, and your Stovo AI profile with its remembered picks (see below).</li>
+      <li><strong>An assistant you connect,</strong> such as Claude: what it needs for your requests, see <a href="#connected-assistants">Connected assistants</a>. It never gets your cards, your Stovo AI profile, or diets and allergies saved in Settings.</li>
     </ul>
     <p>“Only you” is enforced by the server’s access rules (row-level security): a row can be read only by the account it belongs to. One exception: when a meal in the shared plan is marked as cooked, that mark belongs to the household plan, and your household sees it.</p>
     <p>Data is sent over encrypted connections (HTTPS). It is not end-to-end encrypted: Stovo does not add its own encryption on top, and Supabase stores it on Stovo’s behalf. Like any hosting platform, it keeps routine technical logs, such as time and IP address.</p>
 
     <h2>Sharing a household</h2>
-    <p>The owner of a household creates an invitation link (stovo.ch/join/…, valid for one week). Anyone who opens it and signs in joins as a member and can see and edit the household’s lists, pantry, purchase history, shared recipes and meal plan. Members see the display names people chose, never email addresses. A member can leave at any time in Stovo’s Settings; the owner can remove members or close the household for everybody.</p>
+    <p>The owner of a household creates an invitation link (stovo.ch/join/…, valid for one week). Anyone who opens it and signs in joins as a member and can see and edit the household’s lists, pantry, purchase history, shared recipes and meal plan. Members see the display names people chose, never email addresses. A member can leave at any time in Stovo’s Settings; the owner can remove members or close the household for everybody. Any member can connect an assistant such as Claude to their own account; it can then receive what the household shares (see <a href="#connected-assistants">Connected assistants</a>).</p>
 
     <h2>Sharing a single list</h2>
-    <p>You can also share just one shopping list by link. The people you invite see and edit only that list and the items on it. They do not see your pantry, purchase history, categories or other lists. If you are invited to a list, what you buy from it goes to the Pantry you choose; that choice is private to you and the list’s owner and the other people on the list cannot see it.</p>
+    <p>You can also share just one shopping list by link. The people you invite see and edit only that list and the items on it. They do not see your pantry, purchase history, categories or other lists. If you are invited to a list, what you buy from it goes to the Pantry you choose; that choice is private to you and the list’s owner and the other people on the list cannot see it. Anyone on the list can connect an assistant to their own account; it can then receive that list.</p>
+    <p><strong>Templates and store routes.</strong> If you save a shopping list as a template, or an aisle order as a store route, your household’s members see it too; when you are signed in it is stored on Stovo’s server. Deleted ones are kept as empty markers for up to 180 days.</p>
+    <p><strong>Read-only web link.</strong> The owner of a household can create a web link to one shopping list (stovo.ch/l/…, valid for 7 days). Anyone who has the link can read the list’s name and the items still to buy, with amounts and notes, without an account or the app. The page cannot change anything and does not show who added what. The owner can turn links off at any time in the app; a link also ends if the list is deleted, the household is closed or its creator leaves.</p>
+    <p><strong>Sharing your diet and allergies (optional).</strong> In Settings → My Diet you can switch on sharing for a household. It is off until you turn it on and confirm. Stovo then stores your ticked diets and allergies on its server and shows them, with your name, to the members of that household (not to people invited to a single list), whose iPhones use them to warn about products and recipes. These are health data, processed only with your consent, which you can withdraw at any time by switching sharing off; this deletes them from the server. They are also deleted when you leave or are removed from the household, when it is closed and when you delete your account. Another member’s iPhone keeps a copy until it next connects. They are not sent to ChatGPT or to connected apps. The warnings can be incomplete or out of date: always check the package.</p>
 
     <h2>Apple Watch</h2>
     <p>The Stovo app on Apple Watch syncs shopping and the Pantry directly with Stovo’s server over HTTPS, so it works when your iPhone is away. Your iPhone hands the watch a short-lived access token. The watch syncs no cards, recipe folders, ratings or notes, and it collects no usage statistics. A watch face or Smart Stack widget shows a count of items left and a list name, or a shortcut to a card by its name. It never shows item details, codes or card numbers.</p>
     <p>Loyalty cards come to the watch from your iPhone, directly, over the connection between the two (Bluetooth or Wi-Fi), as finished pictures of the codes. If Keep Cards on This Device is on, cards are sent to the watch only if you switch on Cards on Apple Watch in Settings → Apple Watch. Turning that off, or deleting a card, removes it from the watch the next time the two can connect.</p>
+
+    <p><strong>On your iPhone only: stores, thrown-away food and label photos.</strong> If you choose Save This Store on a loyalty card, Stovo asks for your location while you use the app, keeps that place on your iPhone and lets iOS show the card when you arrive. What you mark as thrown away is also kept on your iPhone. A photo of a nutrition label is read on the iPhone and not kept. None of this is sent to Stovo or anyone else; places and records can be part of your own device backup. Remove places in Settings → Notifications, and records in Pantry → Insights.</p>
 
     <h2 id="cards">Loyalty cards</h2>
     <p>Stovo can keep your loyalty and membership cards. A card consists of a name, the code type and the code’s content (the number), an optional note, whether it is a favourite, and optionally a picture you choose. Stovo is not a payment wallet and does not store payment cards.</p>
@@ -151,8 +184,9 @@
     <p>Afterwards you can undo the whole change for 30 minutes, if none of the things it changed has been edited since (by you or by someone in your household). For this Stovo keeps a short note on your iPhone only: the identifiers, amounts and dates of what it changed, with no names. It is deleted when you undo, when it expires, or when you remove the app, and Stovo does not sync it. The changes themselves are ordinary edits and sync with your household like any other edit.</p>
 
     <h2 id="recipe-ideas">Stovo AI and ChatGPT (uses OpenAI)</h2>
+    <p>This section is about Stovo AI inside the Stovo app. If you connect your own ChatGPT or Claude account to Stovo, see <a href="#connected-assistants">Connected assistants</a>.</p>
     <p>Stovo AI can use ChatGPT (OpenAI) to answer questions, suggest and write recipes, and propose changes. It is available only when you are signed in, and only in app versions that include it. Earlier app versions showed a one-time notice instead of asking, and sent names only.</p>
-    <p><strong>Your permission.</strong> Stovo asks before anything is sent to ChatGPT. Until you tap Allow, nothing goes to OpenAI. You can withdraw at any time in Settings → Stovo AI → “Smarter answers with ChatGPT”.</p>
+    <p><strong>Your permission.</strong> Stovo asks before anything is sent to ChatGPT. Until you tap Allow, Stovo AI sends nothing to OpenAI. You can withdraw at any time in Settings → Stovo AI → “Smarter answers with ChatGPT”.</p>
     <p><strong>What is sent.</strong> When a question or request goes to ChatGPT, the app sends it through Stovo’s server to OpenAI, with:</p>
     <ul>
       <li>your message and the last lines of the conversation (at most 12, shortened). They can include item or recipe names Stovo showed you, and for a recipe it offered earlier in the chat its servings and ingredients (for a recipe read from your own photo, only its name);</li>
@@ -169,15 +203,42 @@
     <p><strong>Never sent:</strong> your name and email address from your account, your recipe notes, photos, loyalty cards and location. Whatever you type, including anything about your health, or save as an item or recipe name, is sent as written, so please leave out personal details.</p>
     <p><strong>Stovo’s server.</strong> The request passes through a function on Stovo’s server that checks that you are signed in with a real account. It does not store your message or the answer, unless you report an answer, and does not log them (it logs fixed phrases and status codes only). To enforce limits, Stovo’s database keeps counters of how much Stovo AI each person has used, and overall counters: your account identifier, dates and numbers, never the text. Like any server, it handles your IP address in the request.</p>
     <p><strong>OpenAI’s handling.</strong> Stovo asks OpenAI not to store the response. That does not by itself mean OpenAI keeps nothing. According to OpenAI’s developer documentation, data sent to its API is not used to train or improve its models by default, and abuse-monitoring logs are kept for up to 30 days. So what is sent may be kept by OpenAI for up to 30 days. OpenAI is based in the United States and processes requests on its servers there and elsewhere; Stovo does not choose a data region.</p>
-    <p><strong>International transfer.</strong> OpenAI is outside Switzerland and the European Union. The transfer happens only after you have allowed ChatGPT, as described above. If you do not want this, turn ChatGPT off in Settings → Stovo AI; Apple’s on-device model and the word lists keep working for what they can do. Nothing else in Stovo sends anything to OpenAI.</p>
+    <p><strong>International transfer.</strong> OpenAI is outside Switzerland and the European Union. The transfer happens only after you have allowed ChatGPT, as described above. If you do not want this, turn ChatGPT off in Settings → Stovo AI; Apple’s on-device model and the word lists keep working for what they can do. Apart from Stovo AI, Stovo sends data to OpenAI only if you connect your own ChatGPT account.</p>
 
     <p><strong>What comes back.</strong> Answers, questions, proposed changes to your lists and recipe suggestions. A recipe is labelled in the recipe itself as “AI suggestion (untested)”. Stovo checks them with fixed rules, not with the model: a request that names something that is not food is refused on your phone before anything is sent, and an answer that does so is dropped; a recipe with a temperature in Fahrenheit is dropped; and a recipe that uses meat, poultry, fish or seafood gets one fixed note written by Stovo, not by the model, from the Swiss Federal Food Safety and Veterinary Office: heat meat, poultry, fish and seafood to at least 70 °C, keep raw meat and fish apart from other food, and use separate boards and utensils for raw and cooked food. These checks are a safety net, not a guarantee: a suggestion can still be wrong or unsafe. Everything it proposes is shown to you first. Recipes start as “Only me” recipes, nothing is saved until you apply it, and you can edit or discard them. Stovo does not check them for allergens and never claims a suggestion is safe for an allergy or a medical diet. Always check cooking times and temperatures against reliable sources.</p>
     <p><strong>Basis.</strong> Your consent, which you give by tapping Allow and can withdraw at any time in Settings.</p>
+    <p><strong>Dish ideas and recipes.</strong> When Stovo AI writes a recipe, the same few words naming the dish are used to find stock photos for it, and your iPhone loads them from Pexels; if you save the recipe, the first photo is saved with it, credited to its photographer. The nutrition figures on a recipe are an estimate from the same AI answer, not a measurement.</p>
+
+    <h2 id="connected-assistants">Connected assistants: Claude and ChatGPT (optional)</h2>
+    <p>You can connect your Stovo account to your own Claude (Anthropic) or ChatGPT (OpenAI) account, and then ask about your lists or change them in a chat there. This is separate from Stovo AI in the app. Nothing is shared until you start the connection in the assistant, sign in on stovo.ch/connect/ and choose Allow.</p>
+    <p><strong>What it can receive.</strong> The assistant asks Stovo’s server for what it needs to answer you. Depending on your request, that can be:</p>
+    <ul>
+      <li>your lists and their items, with amounts, units and notes, your shopping templates, and lists other people shared with you;</li>
+      <li>products, categories and your choices for them; the Pantry, with amounts, storage places and best-before dates; what was bought and when;</li>
+      <li>your recipes, including “Only me” recipes, and your own ratings, private notes, folders and cooking dates;</li>
+      <li>your meal plan, the names of the people you plan for, and who is eating;</li>
+      <li>your household’s name.</li>
+    </ul>
+    <p><strong>What it can change.</strong> It can add, change and delete lists, Pantry entries, recipes and planned meals. Your household sees these changes like any other edit.</p>
+    <p><strong>What it does not get.</strong> Your loyalty cards, your Stovo AI profile, the diets and allergies in Settings, and your own recipe photos. It cannot invite or remove people, change your sign-in details or delete your account.</p>
+    <p><strong>Your account details.</strong> The assistant’s provider gets a key to your Stovo data, called an access token. It contains your account identifier and the email address you use for Stovo (or Apple’s private relay address), and lets the provider look up basic account details, such as how and when you last signed in. It never contains your password.</p>
+    <p><strong>Other people’s data.</strong> Shared lists, recipes and plans also hold what others wrote, including names. If you connect an assistant, its provider can receive that too. In the same way, someone you share with can connect their own assistant. Please think of them before you connect.</p>
+    <p><strong>What the provider does with it.</strong> Once Claude or ChatGPT has received something, it is part of your chat there, and the provider’s own privacy policy applies, not this one. If you live in Switzerland or the European Economic Area, the company responsible is Anthropic Ireland, Limited for Claude and OpenAI Ireland Limited for ChatGPT. Both may process data in the United States and other countries. According to their policies (as of December 2026):</p>
+    <ul>
+      <li>chats stay in your account until you delete them, and are then removed from their systems within 30 days, with exceptions, for example for safety or legal reasons;</li>
+      <li>they may use chats to train their models, depending on your settings there. You can turn this off in the assistant’s settings. Chats that were already used for training can be kept longer.</li>
+    </ul>
+    <p>Business and school accounts can have other rules. Read the policies of <a href="https://www.anthropic.com/legal/privacy">Anthropic</a> and <a href="https://openai.com/policies/eu-privacy-policy/">OpenAI</a>.</p>
+    <p><strong>How the data travels.</strong> Requests go over encrypted connections, normally through mcp.stovo.ch, an address run for Stovo by Cloudflare, to Stovo’s server in Zurich. Cloudflare passes them on and may do so in a data centre outside Switzerland. Stovo has not switched on any storing or logging of their content there.</p>
+    <p><strong>Dish photos.</strong> If you ask the assistant for a photo of a dish, it writes a few search words, and Stovo’s server uses them to find a photo at Pexels. Pexels receives the words, but not your IP address or anything about you. The photo is saved with your recipe and credited to its photographer.</p>
+    <p><strong>What Stovo records.</strong> For each action, one log line: the time, your account identifier, which assistant it was, the name of the action (such as “add to list”) and whether it worked. It never contains item names, notes or other content. The log is deleted automatically after 28 days at the latest. Stovo also keeps two counters for your account, to enforce limits: changes made through assistants and requests per minute. They are deleted with your account.</p>
+    <p><strong>Disconnecting.</strong> Open <a href="../connect/">stovo.ch/connect/</a>, sign in and choose Disconnect. The assistant’s access to Stovo ends at once. Deleting your Stovo account ends it too. Disconnecting does not delete what the assistant has already received: delete those chats in the assistant. Changes it made in Stovo stay.</p>
+    <p><strong>Basis.</strong> Your consent, which you give by choosing Allow and can withdraw at any time by disconnecting.</p>
 
     <h2 id="ai-profile">Your Stovo AI profile (optional)</h2>
     <p>You can save notes, meal rules and the people you cook for (names, portion sizes and, if you confirm you are 18 or older, calorie and nutrient goals). Stovo AI may suggest a short note to remember; it is saved only if you tap Save. The profile is kept on your iPhone and, if you are signed in, in your own account on Stovo’s server. Other household members cannot see it. It is sent to OpenAI only if you switch on “Use my profile in answers”. In Settings → Stovo AI you can export it or delete it with “Forget everything”. Past chats are kept on your iPhone.</p>
     <p><strong>Question cards.</strong> Stovo AI may ask a few questions before suggesting food. The answers you tap are sent to ChatGPT with your request. Stovo remembers your choice of when to be asked and the answers you recently ticked (for example a way of eating, a protein or a cuisine), as part of this profile, so also in your account when you are signed in. Questions and answers about weight, calories, allergies or health are not shown or remembered. A short “usual picks” line goes with later requests only if “Use my profile in answers” is on. You can delete picks in Settings → Stovo AI. “Use my recipes” is answered on your iPhone and sends nothing. Allergies are never asked about, guessed or learned by Stovo AI.</p>
-    <p><strong>Diet and allergies.</strong> The diets you tick in Settings → My Diet (vegetarian, vegan, gluten-free, dairy-free) go to ChatGPT with your requests. Allergies you tick there are kept on your iPhone and checked there against recipe ingredients. They are sent to ChatGPT only if you say yes to a separate question, and you can switch that off on the same screen. The check can miss ingredients: always read labels.</p>
+    <p><strong>Diet and allergies.</strong> The diets you tick in Settings → My Diet (vegetarian, vegan, gluten-free, dairy-free) go to ChatGPT with your requests. Allergies you tick there are kept on your iPhone and checked there against recipe ingredients; they are stored on Stovo’s server only if you share them with your household (see Sharing your diet and allergies). Choices that other people share with you are never sent to ChatGPT. Your own allergies are sent to ChatGPT only if you say yes to a separate question, and you can switch that off on the same screen. The check can miss ingredients: always read labels.</p>
     <p><strong>Photos for ideas (Pexels).</strong> When ChatGPT is allowed and Stovo AI shows dish ideas, a few search words naming each dish go through Stovo’s server to Pexels, a photo library, to find an example photo. Nothing else about you is sent to Pexels with them. Stovo’s server counts the photo searches per account and day, to limit them. Your iPhone then loads the photo from Pexels, which sees your IP address, as with any web request, and handles it under its own privacy terms.</p>
     <p><strong>Reporting an answer.</strong> If you choose “Report this answer”, you see the exact text first. Only if you send it, your message, the answer (including a recipe or the changes shown with it), your language and the app version are stored with your account on Stovo’s server (Supabase). Stovo’s owner reads reports to find and fix problems; other users cannot see them, and a report is not sent to OpenAI. Reports older than 180 days are deleted automatically every day. Your reports are also deleted with your account.</p>
 
@@ -230,8 +291,8 @@
     <ul>
       <li>No advertising.</li>
       <li>No tracking across apps or websites, and no data brokers.</li>
-      <li>No analytics sent to the developer unless you turn on Usage Analytics. What Stovo’s server records to run its features (such as limits, reports and invites) is described above.</li>
-      <li>No third-party code or SDKs that collect data. The services involved are Apple (sign-in, purchases and purchase notifications, speech recognition when you agree, Siri); Supabase (Stovo’s server and catalogue, including card code type reports while Usage Analytics is on); Logo.dev, for store logos; Open Food Facts, only if you use the product catalogue; Vercel and Resend, if you ask for a store to be added; PostHog, only if you turn on Usage Analytics; OpenAI, only if you allow ChatGPT in Stovo AI; Pexels, for photos of dish ideas; GitHub, which hosts this website; and the websites you import recipes from, only when you import a link.</li>
+      <li>No analytics sent to the developer unless you turn on Usage Analytics. What Stovo’s server records to run its features (such as limits, reports, invites and actions of connected assistants) is described above.</li>
+      <li>No third-party code or SDKs that collect data. The services involved are Apple (sign-in, purchases and purchase notifications, speech recognition when you agree, Siri); Supabase (Stovo’s server and catalogue, including card code type reports while Usage Analytics is on); Logo.dev, for store logos; Open Food Facts, only if you use the product catalogue; Resend, for sign-in emails; Vercel and Resend, if you ask for a store to be added; PostHog, only if you turn on Usage Analytics; OpenAI, only if you allow ChatGPT in Stovo AI or connect your ChatGPT account; Anthropic, only if you connect your Claude account; Cloudflare, which passes on the requests of connected assistants; Pexels, for photos of dishes; GitHub, which hosts this website; and the websites you import recipes from, only when you import a link.</li>
       <li>No selling of your data, and no sharing beyond what this policy describes.</li>
     </ul>
 
@@ -250,12 +311,35 @@
     </ul>
     <p>None of this information leaves your device unless you send it yourself.</p>
 
+    <h2 id="security">How your data is protected</h2>
+    <ul>
+      <li>Data travels over encrypted connections (HTTPS) and is stored encrypted on the disks of Stovo’s server. It is not end-to-end encrypted.</li>
+      <li>The server checks every request: you can only reach your own data and what someone shares with you.</li>
+      <li>Connected assistants get a limited key. It does not open your cards, and it stops working when you disconnect.</li>
+      <li>There is no password to lose in the app: you sign in with Apple or with a code sent by email.</li>
+    </ul>
+    <p>No system is perfectly safe. If a data breach puts you at high risk, we tell you and the responsible authority as the law requires. If you find a weakness, please write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>.</p>
+    <p><strong>No automated decisions.</strong> Stovo makes no decisions about you by computer alone that have legal or similarly serious effects, and it builds no advertising profile.</p>
+
     <h2 id="deleting">Keeping and deleting your data</h2>
+    <p><strong>How long data is kept, at a glance:</strong></p>
+    <ul>
+      <li><strong>Your account and what you save in it:</strong> until you delete it.</li>
+      <li><strong>Markers for things you deleted:</strong> up to 180 days.</li>
+      <li><strong>Household invitations and web links to a list:</strong> valid for up to 7 days.</li>
+      <li><strong>Log of what a connected assistant did (no content):</strong> up to 28 days. Its counters: until you delete your account.</li>
+      <li><strong>Stovo AI messages:</strong> not kept on Stovo’s server; up to 30 days at OpenAI. Answers you report: 180 days.</li>
+      <li><strong>Chats in your own Claude or ChatGPT account:</strong> until you delete them there, see <a href="#connected-assistants">Connected assistants</a>.</li>
+      <li><strong>Usage statistics, if you turn them on:</strong> up to one year. Card code type reports: up to 12 months.</li>
+      <li><strong>The random sign-in for product facts:</strong> until it has not been used for 180 days.</li>
+    </ul>
+    <p><strong>The details:</strong></p>
     <ul>
       <li>Your data is kept until you delete it. You can delete items, lists, recipes and pantry entries in the app at any time. Deleting Stovo removes its data from the device, but not your account on Stovo’s server.</li>
-      <li><strong>Delete your account</strong> in Settings → your name → Delete Account. Households you own that have other active members are handed to the member who joined first and keep their shared data. Households you own with nobody else in them are deleted with everything in them. Your account is deleted, and with it your memberships, your cards, recipe folders, ratings, private notes, “Only me” recipes, settings, invitations, your Stovo AI profile, the answers you reported, your invite code and invite records, and your Stovo AI usage counters (daily requests, including photo searches, free use and budget). Premium time already given to a household stays with it. Your name is removed from items you added in households that remain. If you signed in with Apple, Stovo asks Apple to revoke the sign-in. Supabase may keep routine backups and logs for a limited time after deletion.</li>
+      <li><strong>Delete your account</strong> in Settings → your name → Delete Account. Households you own that have other active members are handed to the member who joined first and keep their shared data. Households you own with nobody else in them are deleted with everything in them. Your account is deleted, and with it your memberships, your cards, recipe folders, ratings, private notes, “Only me” recipes, settings, invitations, your Stovo AI profile, the answers you reported, your invite code and invite records, your connections to assistants and their counters, and your Stovo AI usage counters (daily requests, including photo searches, free use and budget). Premium time already given to a household stays with it. Your name is removed from items you added in households that remain. If you signed in with Apple, Stovo asks Apple to revoke the sign-in. Supabase may keep routine backups and logs for a limited time after deletion.</li>
       <li>Deletions are kept on the server as markers for up to 180 days, so that your other devices learn of them, and are then purged.</li>
       <li>Leaving a shared household removes its data from your devices; the owner keeps it.</li>
+      <li>Shared diets and allergies are deleted as soon as you switch sharing off, leave the household or delete your account. Web links to a list end after 7 days and can be turned off earlier; ended links are removed from the server.</li>
       <li>Product facts you added stay in the catalogue as described in <a href="#catalogue-signin">The random sign-in used for sharing</a>; for a question about something you shared, write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>.</li>
       <li>Usage statistics already sent to PostHog cannot be linked to you after you turn Usage Analytics off, and cannot be deleted on request; PostHog keeps them for up to one year.</li>
       <li>Card code type reports are deleted when you turn Usage Analytics off (once the server can be reached), and in any case after 12 months (see <a href="#analytics">Usage analytics</a>).</li>
@@ -264,19 +348,27 @@
     </ul>
 
     <h2 id="rights">Your rights</h2>
-    <p>Under the Swiss Federal Act on Data Protection and, where it applies to you, the EU General Data Protection Regulation, you can ask for access to your data, for correction or deletion, for a copy of the data you provided, and to restrict or object to its use, and you can withdraw a consent you gave at any time (for example for voice entry, usage statistics or ChatGPT in Stovo AI). Write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>; we answer within 30 days. You can complain to the Swiss Federal Data Protection and Information Commissioner (FDPIC) or, in the EU, to your local supervisory authority.</p>
-    <p><strong>Legal bases.</strong> Contract (running the app and your account), consent (voice entry off the device, usage statistics, ChatGPT uses, reporting an answer) and legitimate interest (security and abuse limits for the catalogue).</p>
+    <p>Under the Swiss Federal Act on Data Protection and, where it applies to you, the EU General Data Protection Regulation, you can ask for access to your data, for correction or deletion, for a copy of the data you provided, to receive it in a common format, and to restrict or object to its use, and you can withdraw a consent you gave at any time (for example for voice entry, usage statistics, ChatGPT in Stovo AI or a connected assistant). Write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>; we answer within 30 days. You can complain to the Swiss Federal Data Protection and Information Commissioner (FDPIC) or, in the EU, to your local supervisory authority.</p>
+    <p><strong>Legal bases.</strong> Contract (running the app and your account), consent (voice entry off the device, usage statistics, ChatGPT uses, connected assistants, sharing your diet and allergies, reporting an answer) and legitimate interest (security, technical logs and limits against abuse).</p>
 
     <h2 id="transfers">Where data is processed</h2>
-    <p>Stovo’s own server (Supabase) is in Switzerland (Zurich). Other providers may process data outside Switzerland and the European Union: Apple; PostHog (EU region); Open Food Facts; Logo.dev; Vercel (store requests); Resend (store requests); GitHub (this website); Pexels (dish photo search words and photo loading); and OpenAI, in the United States and elsewhere, only if you allow ChatGPT in Stovo AI. Each receives only what this policy says it receives. For ChatGPT in Stovo AI, see <a href="#recipe-ideas">Stovo AI and ChatGPT</a>. Nothing is sent to OpenAI until you allow it.</p>
+    <p>Stovo’s own server (Supabase) is in Zurich, Switzerland. These companies may process data in other countries, including the United States. Each receives only what this policy says.</p>
+    <ul>
+      <li><strong>Always, or when you use the feature:</strong> Apple; Logo.dev (store logos); Open Food Facts (barcodes); Resend (sign-in emails and store requests); Vercel (store requests); Pexels (dish photos); GitHub (this website).</li>
+      <li><strong>Only if you turn it on:</strong> PostHog, in the EU (usage statistics); OpenAI (ChatGPT in Stovo AI).</li>
+      <li><strong>Only if you connect an assistant:</strong> Anthropic (Claude) or OpenAI (ChatGPT), and Cloudflare, which passes on the requests.</li>
+    </ul>
+    <p>Data protection in some of these countries can be weaker than in Switzerland or the EU. Companies that process data on our behalf do so under their data processing terms; write to us if you want to know which apply. Data goes to OpenAI and Anthropic only after you have agreed, as described in <a href="#recipe-ideas">Stovo AI and ChatGPT</a> and <a href="#connected-assistants">Connected assistants</a>.</p>
 
     <h2>Children</h2>
-    <p>Stovo does not knowingly collect personal data from anyone, including children.</p>
+    <p>Stovo is not aimed at children, and we do not knowingly create accounts for children without a parent’s permission. If you think a child has signed in without it, write to <a href="mailto:info@stovo.ch">info@stovo.ch</a> and we will delete the account.</p>
 
     <h2 id="website">This website</h2>
-    <p>This website uses no cookies, no analytics and no third-party scripts or fonts. It is hosted by GitHub Pages; GitHub may process your IP address to deliver and secure the site, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The invite pages run a small script of their own:</p>
+    <p>This website uses no cookies, no analytics and no third-party scripts or fonts. It is hosted by GitHub Pages; GitHub may process your IP address to deliver and secure the site, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The invite pages, the shared list page and the connect page run a small script of their own:</p>
     <ul>
       <li><strong>Invite pages (stovo.ch/r/).</strong> The script reads the invite code from the page address to show it, and copies it when you tap Copy. It stores nothing in your browser and sends nothing. The address, including the code, reaches GitHub like any web request.</li>
+      <li><strong>Shared list page (stovo.ch/l/).</strong> The script takes the key from the part of the address after #, which is not sent to GitHub, and uses it to fetch the list from Stovo’s server (Supabase), which sees your IP address as with any web request. It refreshes while the page is open and stores nothing in your browser.</li>
+      <li><strong>Connect page (stovo.ch/connect/).</strong> Here you sign in to connect or disconnect an assistant. The script talks directly to Stovo’s sign-in service (Supabase), and to Apple if you use Sign in with Apple. While you sign in, it keeps a request number and a one-time code in this browser tab. Your sign-in is not saved in the browser.</li>
     </ul>
 
     <h2>Changes</h2>

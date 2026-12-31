@@ -25,6 +25,8 @@ ALLOWED_EXTERNAL = {
     "https://www.apple.com/legal/privacy/",
     "https://apps.apple.com/app/id6816608087",
     "https://logo.dev",
+    "https://www.anthropic.com/legal/privacy",
+    "https://openai.com/policies/eu-privacy-policy/",
     "https://www.logo.dev/legal/privacy",
     "https://world.openfoodfacts.org",
     "https://opendatacommons.org/licenses/odbl/1-0/",

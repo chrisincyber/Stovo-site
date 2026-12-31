@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Stovo in Claude — Stovo</title>
+  <meta name="description" content="Set up Stovo in Claude, example questions, troubleshooting, how to disconnect and where to get help.">
+  <link rel="canonical" href="https://stovo.ch/connect/help/">
+  <link rel="alternate" hreflang="en" href="https://stovo.ch/connect/help/">
+  <link rel="alternate" hreflang="x-default" href="https://stovo.ch/connect/help/">
+  <meta name="theme-color" content="#F6EDE2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1A18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/favicon-64.png" alt="">Stovo</a>
+      <nav aria-label="Site">
+        <a href="../../support/">Support</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow doc">
+    <h1>Use Stovo in Claude</h1>
+    <p>Connect your Stovo account to ask about your shopping lists, Pantry, recipes and meal plan, and to change them.
+      Changes sync to the Stovo app.</p>
+
+    <h2 id="before">Before you start</h2>
+    <ul>
+      <li>In the Stovo app, open Settings → Account, sign in and let it sync once.</li>
+      <li>Use the same account when you connect.</li>
+      <li>Claude receives the Stovo data it needs for your request, including data your household shares. See the
+        <a href="../../privacy/">Privacy Policy</a>.</li>
+    </ul>
+
+    <h2 id="claude">Set up</h2>
+    <ol>
+      <li>In Claude, open Settings → Connectors.</li>
+      <li>Choose Add custom connector. Name it Stovo and enter this address:<br>
+        <code>https://mcp.stovo.ch</code></li>
+      <li>Choose Connect, sign in on stovo.ch, check the address you will return to, and choose Allow.</li>
+      <li>In a chat, turn Stovo on under + → Connectors.</li>
+    </ol>
+    <p>Set it up once; it then works wherever you use the same Claude account. On Team and Enterprise plans an owner adds the
+      connector first. Menu names in Claude can change.</p>
+
+    <h2 id="examples">Try these</h2>
+    <h3>Shopping</h3>
+    <ul>
+      <li>“What’s on my shopping list?”</li>
+      <li>“Add 6 eggs, 1 kg of potatoes and milk.”</li>
+      <li>“I bought everything except the milk.”</li>
+      <li>“Save this list as a template called Weekly shop.”</li>
+    </ul>
+    <h3>Pantry</h3>
+    <ul>
+      <li>“I have rice, two cans of tomatoes and half a litre of cream at home. Put them in my Pantry.”</li>
+      <li>“What should I use up in the next 7 days?”</li>
+    </ul>
+    <h3>Recipes and meal plan</h3>
+    <ul>
+      <li>“What can I cook with what I have at home?”</li>
+      <li>“Save this recipe to Stovo.” (paste it, or add a photo of it)</li>
+      <li>“Plan our dinners for next week, and put what’s missing on the list.”</li>
+      <li>“We cooked the soup tonight. Take it out of the Pantry.”</li>
+    </ul>
+
+    <h2 id="access">What Claude can and cannot do</h2>
+    <p>It can read and change shopping lists and templates, the Pantry, recipes (including “Only me” recipes), your ratings and notes, and
+      the meal plan. It can delete things, so read what it proposes before you confirm.</p>
+    <p>It cannot see your loyalty cards, invite or remove household members, use your own photos for a recipe (it can add a stock photo), order or buy anything, or
+      delete your account. Best-before dates are the ones you entered; they do not say whether food is safe to eat.</p>
+
+    <h2 id="plans">Plans and limits</h2>
+    <p>Reading is free. Without Stovo Premium, each person can make 6 changes in total through connected assistants. One request
+      can hold many things: a week of dinners planned together is one change. A request that Stovo turns down is not counted.
+      With Premium, your own household’s or one you belong to, this limit does not apply. Ticking an item in the list shown in
+      the chat is a change. Stovo also limits how many requests can be made in a minute.</p>
+
+    <section class="faq">
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <details>
+        <summary>“This request has expired or is not valid”</summary>
+        <p>Close the page and start the connection again in Claude.</p>
+      </details>
+      <details>
+        <summary>I cannot sign in</summary>
+        <p>Use the same method as in the app: Sign in with Apple, or a code sent to your email address. Check the spam folder
+          for the code.</p>
+      </details>
+      <details>
+        <summary>“This app would send you to an address Stovo does not allow”</summary>
+        <p>Stovo connects to Claude, ChatGPT and apps running on your own device only. Nothing was shared.</p>
+      </details>
+      <details>
+        <summary>“No synced household”</summary>
+        <p>Sign in to the Stovo app with the same account and wait until it has synced.</p>
+      </details>
+      <details>
+        <summary>My data or a change is missing</summary>
+        <p>Open the app while online and check Settings → Sync. Check that Claude uses the same account, and ask it
+          which household and list it used. If it reported that some changes were not saved, ask it to read the data again
+          before retrying.</p>
+      </details>
+      <details>
+        <summary>“This account has used all its changes”</summary>
+        <p>See <a href="#plans">Plans and limits</a>. If your household has Premium,
+          open the app on the subscriber’s device so that it syncs, then try again.</p>
+      </details>
+      <details>
+        <summary>“Too many requests”</summary>
+        <p>Wait a minute and try again.</p>
+      </details>
+      <details>
+        <summary>Claude can read but not change anything</summary>
+        <p>Check the tool permissions for Stovo in Claude’s connector settings, and what your workspace allows.</p>
+      </details>
+    </section>
+
+    <h2 id="disconnect">Disconnect</h2>
+    <ol>
+      <li>Open <a href="../">stovo.ch/connect</a> and sign in.</li>
+      <li>Next to Claude, choose Disconnect. Its access ends at once.</li>
+      <li>Sign out.</li>
+    </ol>
+    <p>You can also remove Stovo in Claude’s own settings. Disconnecting does not delete your chats or what Claude
+      already received, and it does not undo changes made in Stovo.</p>
+
+    <h2 id="support">Support</h2>
+    <p>Write to <a href="mailto:info@stovo.ch">info@stovo.ch</a>. Say what you asked and the message
+      you saw. Do not send passwords or sign-in codes.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Petertil TripPortier</span>
+      <nav aria-label="Footer">
+        <a href="../../">Home</a>
+        <a href="../../support/">Support</a>
+        <a href="../../privacy/">Privacy Policy</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
